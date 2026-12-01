@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spy-return-prediction"
+version = "0.1.0"
+description = "SPY next-day-return prediction: naive, linear, LightGBM, and PyTorch LSTM baselines with statistical significance testing and an economically-costed backtest."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "scipy>=1.10",
+    "statsmodels>=0.14",
+    "torch>=2.0",
+    "lightgbm>=4.0",
+    "matplotlib>=3.7",
+    "kagglehub>=0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+kaggle = ["kagglehub>=0.2"]  # kept for backward compatibility; kagglehub is now a core dependency
+notebook = ["jupyterlab>=4.0"]
+
+# --- CUDA routing (uv only) ---
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cuda", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

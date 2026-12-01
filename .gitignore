@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg
+build/
+dist/
+.venv/
+venv/
+.DS_Store
+
+# Original group course-project notebook: not published (group coursework).
+notebooks/
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json

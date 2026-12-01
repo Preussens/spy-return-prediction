@@ -1,0 +1,32 @@
+﻿Predictions: WF1_relative_seed1_predictions.csv | subset=clean | 1662 trading days 2010-01-04..2016-08-10
+Costs 5 bps one-way per unit traded; short borrow 25 bps/yr; cash rate 0 (Sharpe = raw return / vol). Prices appear dividend-adjusted.
+
+NEXT-OPEN execution, LONG/FLAT (executable):
+Strategy                      CAGR    Vol  Sharpe  Sortino   MaxDD  Calmar   %In  Turn/yr  Cost/yr  Beta  Alpha/yr      t  Flags
+Buy-and-hold                12.36%  15.4%   0.834    1.173  -20.2%    0.61  100%      0.2    0.01%  1.00    -0.01%  -1.00  (benchmark)
+Cash                         0.00%   0.0%   0.000    0.000    0.0%     nan    0%      0.0    0.00%  0.00     0.00%    nan  (benchmark)
+Momentum (12m)               8.54%  14.7%   0.632    0.879  -20.2%    0.42   94%      6.8    0.34%  0.91    -2.39%  -1.49  returns explained by market beta; alpha not significant; Sharpe below buy-and-hold
+Mean reversion (1d)         -0.75%  11.9%  -0.004   -0.005  -21.3%   -0.04   44%    126.6    6.33%  0.59    -7.67%  -2.83  Sharpe below buy-and-hold; very high turnover
+Ridge                        6.93%  12.4%   0.603    0.875  -15.1%    0.46   51%     59.0    2.95%  0.65    -0.84%  -0.29  alpha not significant; Sharpe below buy-and-hold; very high turnover
+LightGBM                    10.67%  13.8%   0.802    1.136  -13.7%    0.78   89%     35.0    1.75%  0.81     0.75%   0.30  returns explained by market beta; alpha not significant; Sharpe below buy-and-hold
+LSTM                        12.37%  13.1%   0.958    1.384  -15.1%    0.82   77%     15.6    0.78%  0.72     3.27%   1.24  alpha not significant
+Logistic (balanced)          6.05%  12.1%   0.545    0.776  -21.7%    0.28   49%     77.8    3.89%  0.62    -1.35%  -0.46  alpha not significant; Sharpe below buy-and-hold; very high turnover
+LightGBM clf (balanced)      0.27%  10.2%   0.078    0.107  -15.5%    0.02   43%     42.5    2.12%  0.44    -4.82%  -1.58  alpha not significant; Sharpe below buy-and-hold
+LSTM clf (balanced)          8.16%  13.5%   0.650    0.911  -17.7%    0.46   68%     16.4    0.82%  0.76    -1.07%  -0.41  alpha not significant; Sharpe below buy-and-hold
+
+SENSITIVITY -- Sharpe (alpha t-stat) by execution and position mode:
+execution                         close                                           next_open                                    
+mode                          long_flat      long_short voltarget_long_flat       long_flat      long_short voltarget_long_flat
+strategy                                                                                                                       
+Buy-and-hold              0.822 (-1.00)                       0.761 (-0.00)   0.834 (-1.00)                       0.768 (-0.02)
+Cash                      0.000 (  nan)                       0.000 (  nan)   0.000 (  nan)                       0.000 (  nan)
+Momentum (12m)            0.548 (-2.20)   0.222 (-2.20)       0.539 (-1.13)   0.632 (-1.49)   0.369 (-1.49)       0.602 (-0.78)
+Mean reversion (1d)       0.052 (-2.32)  -0.752 (-2.34)      -0.071 (-2.39)  -0.004 (-2.83)  -0.847 (-2.85)      -0.077 (-2.51)
+Ridge                     0.546 (-0.51)   0.048 (-0.53)       0.376 (-0.95)   0.603 (-0.29)   0.127 (-0.31)       0.437 (-0.72)
+LightGBM                  0.927 ( 0.94)   0.822 ( 0.94)       0.676 (-0.02)   0.802 ( 0.30)   0.604 ( 0.30)       0.589 (-0.54)
+LSTM                      0.974 ( 1.36)   0.815 ( 1.35)       0.780 ( 0.57)   0.958 ( 1.24)   0.787 ( 1.23)       0.808 ( 0.62)
+Logistic (balanced)       0.448 (-1.05)  -0.091 (-1.07)       0.508 (-0.45)   0.545 (-0.46)   0.016 (-0.48)       0.542 (-0.20)
+LightGBM clf (balanced)  -0.008 (-1.82)  -0.840 (-1.84)      -0.039 (-1.71)   0.078 (-1.58)  -0.739 (-1.61)       0.014 (-1.56)
+LSTM clf (balanced)       0.753 ( 0.12)   0.511 ( 0.11)       0.683 ( 0.04)   0.650 (-0.41)   0.297 (-0.43)       0.556 (-0.51)
+
+Saved: results\WF1_relative_seed1_backtest_clean.csv

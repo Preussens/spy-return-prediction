@@ -1,0 +1,34 @@
+﻿Feature set: legacy ['return_1d', 'return_5d', 'return_10d', 'sma_5', 'sma_10', 'sma_20', 'sma_50', 'RSI', 'vol_ratio', 'bollinger_position', 'true_range', 'volume_change']
+Device: cuda (NVIDIA GeForce RTX 4090)
+
+[1/6] Loading data...
+      Data source: REAL (Kaggle) -- 3201 rows, 2005-02-25 to 2017-11-10
+[2/6] Engineering features, splitting, scaling...
+      train=2205  val=630  test=316  (test period 2016-08-11 to 2017-11-09)
+[3/6] Training regression models (LSTM up to 50 epochs)...
+      LightGBM regressor early-stopped at 2 trees
+[4/6] Training classifiers (class-balanced log-loss, threshold tuned on validation)...
+      LightGBM classifier early-stopped at 14 trees, threshold 0.505
+      LSTM classifier stopped after 14 epochs, threshold 0.470
+[5/6] Evaluating...
+[6/6] Results
+
+Return-regression point accuracy (dollar errors use the pipeline's price reconstruction):
+Model                           RMSE($)   MAE($)   R2(ret)  DM p vs LR
+Naive (persistence)              1.6802   1.2289   -1.3225      0.0001
+Linear Regression                1.2170   0.8907   -0.2016            
+LightGBM                         1.1059   0.7778   -0.0034      0.0000
+LSTM                             1.1069   0.7847   -0.0050      0.0001
+Ensemble (0.7 LSTM/0.3 LR)       1.1079   0.7827   -0.0063      0.0000
+
+Direction calls (56.0% of test days were up). Balanced accuracy and AUC are 0.5 for any constant predictor;
+McNemar p < 0.05 => accuracy differs from 'always up'. Backtest: long if 'up' else flat, 5 bps per change.
+Model                             Acc  BalAcc    AUC    %Up  McNemar p  Sharpe     Net  Trades
+Always up (trivial)             56.0%   0.500        100.0%              2.005   2.000       1
+Naive (persistence)             46.5%   0.457  0.424  56.3%     0.0104   0.739  -0.526     170
+Linear Regression               42.4%   0.472  0.453   9.8%     0.0107   0.791   0.036      34
+LightGBM                        56.0%   0.500  0.487 100.0%     1.0000   2.005   2.000       1
+LSTM                            56.0%   0.500  0.524 100.0%     1.0000   2.005   2.000       1
+Ensemble (0.7 LSTM/0.3 LR)      54.1%   0.497  0.457  86.7%     0.4404   2.003   1.759      45
+LightGBM classifier             54.1%   0.564  0.582  31.6%     0.6824   3.313   2.105     145
+LSTM classifier                 45.3%   0.464  0.503  39.9%     0.0134   1.438   1.166      36

@@ -1,0 +1,50 @@
+Device: cuda (NVIDIA GeForce RTX 4090)
+Config: features=relative scaler=standard lstm_loss=huber huber_delta=auto seed=42
+Data: REAL (Kaggle), 3201 rows, 2005-02-25 to 2017-11-10
+Split: train 2205 (2005-05-06..2014-02-10), val 630, test 316 (2016-08-11..2017-11-09)
+Fitted all models in 6.3s
+Diagnostics: ridge_alpha=1e+04, lgbm_trees=17, lstm_saturation_at_init=0, lstm_epochs=16, lstm_best_epoch=6, lstm_saturation_trained=0, lstm_huber_delta_scaled=1.345, lstm_clf_epochs=11, logistic_unweighted_C=0.01, lgbm_clf_unweighted_trees=3, logistic_balanced_C=0.01, lgbm_clf_balanced_trees=3
+
+1) RETURN FORECASTS (% units). OOS R2 and DM test are against 'Historical mean (expanding)', a forecast available in advance; OOS R2 > 0 means the model beat it.
+Model                              OOS R2      IC  RankIC   RMSE%   mean%    std%   bias%    DM p
+Zero                                -1.26                   0.492   0.000   0.000  -0.062  0.0583
+Historical mean (expanding)          0.00  -0.047  -0.030   0.489   0.035   0.001  -0.027        
+Historical median (expanding)        0.29  -0.110  -0.140   0.488   0.061   0.001  -0.000  0.5888
+Rolling mean (252d)                  0.01  -0.024  -0.000   0.489   0.062   0.018   0.000  0.9845
+Naive persistence                 -131.49  -0.160  -0.143   0.743   0.063   0.488   0.002  0.0000
+Linear Regression                   -6.41  -0.036  -0.008   0.504   0.005   0.097  -0.057  0.0026
+Ridge                                1.34   0.169   0.118   0.485   0.022   0.029  -0.039  0.0989
+LightGBM                             0.36   0.055   0.023   0.488   0.036   0.022  -0.025  0.6308
+LSTM                                 1.89   0.127   0.121   0.484   0.064   0.051   0.002  0.1218
+Ensemble (0.7 LSTM/0.3 LR)           0.92   0.084   0.084   0.486   0.046   0.042  -0.016  0.2866
+(actual)                                                            0.062   0.488
+
+2) DIRECTION CALLS (56.0% of test days were up). BalAcc and AUC are 0.5 for any constant predictor. McNemar: accuracy vs 'Always up'.
+   Backtest: long if 'up' else flat; signal and fill at day i's close; 5 bps per position change.
+Model                               Acc  BalAcc    AUC    %Up   McN p  Sharpe     Net  Trades
+Always up                         56.0%   0.500        100.0%           2.005   2.000       1
+Zero                              44.0%   0.500          0.0%  0.0323   0.000   0.000       0
+Historical mean (expanding)       56.0%   0.500  0.511 100.0%  1.0000   2.005   2.000       1
+Historical median (expanding)     56.0%   0.500  0.409 100.0%  1.0000   2.005   2.000       1
+Rolling mean (252d)               56.0%   0.500  0.519 100.0%  1.0000   2.005   2.000       1
+Naive persistence                 46.5%   0.457  0.424  56.3%  0.0104   0.739  -0.526     170
+Linear Regression                 48.4%   0.482  0.471  51.9%  0.0621   0.942   0.455      69
+Ridge                             53.8%   0.501  0.553  80.7%  0.4424   1.633   1.419      39
+LightGBM                          55.4%   0.501  0.508  93.7%  0.6464   2.043   1.839      39
+LSTM                              54.7%   0.501  0.551  88.6%  0.6171   1.853   1.691      31
+Ensemble (0.7 LSTM/0.3 LR)        53.2%   0.486  0.520  87.7%  0.2002   1.818   1.676      27
+Class prior                       56.0%   0.500        100.0%  1.0000   2.005   2.000       1
+Logistic (unweighted)             53.8%   0.554  0.552  37.0%  0.6189   3.221   1.672     185
+LightGBM clf (unweighted)         56.6%   0.527  0.520  82.9%  0.8918   2.658   2.199      75
+Logistic (balanced)               53.8%   0.554  0.551  37.0%  0.6189   3.221   1.672     185
+LightGBM clf (balanced)           52.8%   0.511  0.504  64.6%  0.3425   2.699   1.830     129
+LSTM clf (balanced)               53.2%   0.519  0.522  61.1%  0.4707   1.479   1.318      27
+
+3) PROBABILITY QUALITY (classifiers). Actual up-rate 0.560; class-balanced models are expected to be miscalibrated (mean P near 0.5).
+Model                             thresh  LogLoss   Brier   meanP  PR-AUC
+Class prior                        0.500   0.6863  0.2466   0.546   0.560
+Logistic (unweighted)              0.558   0.6826  0.2448   0.555   0.623
+LightGBM clf (unweighted)          0.532   0.6861  0.2465   0.541   0.578
+Logistic (balanced)                0.512   0.6878  0.2473   0.509   0.623
+LightGBM clf (balanced)            0.495   0.6938  0.2503   0.497   0.561
+LSTM clf (balanced)                0.507   0.6913  0.2491   0.507   0.593
