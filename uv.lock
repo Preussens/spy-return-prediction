@@ -2470,7 +2470,6 @@ wheels = [
 name = "narwhals"
 version = "2.30.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/21/bd/32c2662552830d075410d310abde00955c1ade094f51e01ad250e15bc42f/narwhals-2.30.0.tar.gz", hash = "sha256:ccd50c05e38f94ced64b2b0835c606d91f28d08b186dbec35e0a43a11a091dd5", size = 796850, upload-time = "2026-11-30T14:49:55.254Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/44/ba/8a0631253bf37ddfa3b5723bc1d8f955e77b31ed62ed92698137cc0325ac/narwhals-2.30.0-py3-none-any.whl", hash = "sha256:b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba", size = 510243, upload-time = "2026-11-30T14:49:53.301Z" },
 ]
@@ -4809,10 +4808,6 @@ dependencies = [
 dev = [
     { name = "pytest" },
 ]
-kaggle = [
-    { name = "kagglehub", version = "1.0.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "kagglehub", version = "1.0.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-]
 notebook = [
     { name = "jupyterlab" },
 ]
@@ -4821,7 +4816,6 @@ notebook = [
 requires-dist = [
     { name = "jupyterlab", marker = "extra == 'notebook'", specifier = ">=4.0" },
     { name = "kagglehub", specifier = ">=0.2" },
-    { name = "kagglehub", marker = "extra == 'kaggle'", specifier = ">=0.2" },
     { name = "lightgbm", specifier = ">=4.0" },
     { name = "matplotlib", specifier = ">=3.7" },
     { name = "numpy", specifier = ">=1.24" },
@@ -4833,7 +4827,7 @@ requires-dist = [
     { name = "torch", marker = "sys_platform != 'linux' and sys_platform != 'win32'", specifier = ">=2.0" },
     { name = "torch", marker = "sys_platform == 'linux' or sys_platform == 'win32'", specifier = ">=2.0", index = "https://download.pytorch.org/whl/cu132" },
 ]
-provides-extras = ["dev", "kaggle", "notebook"]
+provides-extras = ["dev", "notebook"]
 
 [[package]]
 name = "stack-data"

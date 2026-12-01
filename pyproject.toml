@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "spy-return-prediction"
 version = "0.1.0"
-description = "SPY next-day-return prediction: naive, linear, LightGBM, and PyTorch LSTM baselines with statistical significance testing and an economically-costed backtest."
+description = "Can daily SPY returns be predicted beyond drift? Linear, LightGBM and PyTorch sequence models evaluated by walk-forward validation with block-bootstrap intervals and a cost-aware backtest."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -22,7 +22,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
-kaggle = ["kagglehub>=0.2"]  # kept for backward compatibility; kagglehub is now a core dependency
 notebook = ["jupyterlab>=4.0"]
 
 # --- CUDA routing (uv only) ---

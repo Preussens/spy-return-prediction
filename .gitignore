@@ -10,8 +10,9 @@ dist/
 venv/
 .DS_Store
 
-# Original group course-project notebook: not published (group coursework).
-notebooks/
+# Original group course-project notebook (and its backup): not published (group coursework).
+# notebooks/SPY_findings.ipynb is our own write-up and may be committed.
+notebooks/CS3244GRP27_pytorch*.ipynb
 
 # Local Claude Code settings (machine-specific)
 .claude/settings.local.json

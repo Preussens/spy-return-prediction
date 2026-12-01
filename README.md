@@ -11,6 +11,9 @@ strategy built on them beats buy-and-hold or earns significant alpha, and adding
 cross-asset and calendar features does not change that. A promising LSTM result on a single
 test window (rank IC 0.12) disappeared under walk-forward evaluation.
 
+**For a guided, step-by-step read, open [`notebooks/SPY_findings.ipynb`](notebooks/SPY_findings.ipynb)**:
+every claim in it is followed by a cell that checks it on the real data or the saved results.
+
 The project is as much about *how* to establish that as about the answer: it documents the
 failure modes that made the original pipeline look better than it was, how each was found,
 and the controls that now prevent them. Every number below is reproducible from the
@@ -263,7 +266,8 @@ Ridge and logistic regression to Sharpe 0.79–0.80 — still below buy-and-hold
   thresholds equal to the classification thresholds.
 - **Seeds** vary model randomness only, not the data.
 - **Origin.** The project began as a group course project (CS3244, Group 27) in a notebook with
-  its own inline implementation. That notebook is not included in this repository; it used the
+  its own inline implementation. That notebook is not included in this repository (the findings
+  notebook explains each of its issues); it used the
   original features, scaling and alignment described in
   [What was wrong](#what-was-wrong-with-the-original-pipeline-and-why-it-matters), so its numbers
   differ from — and are superseded by — the `src/` pipeline described here.
@@ -294,7 +298,9 @@ scripts/
     compare_runs.py          side-by-side table of saved walk-forward runs
     distribution_shift.py    per-fold feature shift diagnostics
     make_figures.py          README figures, drawn from results/ only
+    build_findings_notebook.py  regenerates notebooks/SPY_findings.ipynb
     smoke_test.py            fast end-to-end check (CI)
+notebooks/SPY_findings.ipynb  guided walkthrough of the findings, with checks
 docs/figures/    README figures
 tests/           100 tests
 results/         raw outputs of every recorded experiment

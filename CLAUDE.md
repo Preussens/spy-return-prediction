@@ -33,6 +33,11 @@ and reproducible outputs in `results/` take precedence over claims in those docs
 - Compare saved walk-forward runs without retraining: `uv run python scripts/compare_runs.py <TAG> [<TAG> ...]`
 - Distribution-shift diagnostics: `uv run python scripts/distribution_shift.py`
 - CI sets `SPY_FORCE_SYNTHETIC=1`; never set it for research runs (the scripts refuse synthetic data anyway).
+- Findings notebook (after re-running experiments): `uv run python scripts/build_findings_notebook.py`
+  then `uv run jupyter nbconvert --to notebook --execute --inplace notebooks/SPY_findings.ipynb`.
+  Re-read its outputs and check every markdown claim against them before committing.
+- The original course notebook `notebooks/CS3244GRP27_pytorch.ipynb` stays unchanged apart from its
+  "superseded" banner (first cell); a byte-identical backup is `..._ORIGINAL_BACKUP.ipynb`. Both are git-ignored.
 - README figures: `uv run python scripts/make_figures.py` (reads results/ only; re-run after re-running
   WF1_relative, backtest or FA1). Titles must state only what the chart shows — re-check them after re-runs.
 - New models/baselines go in `experiment.fit_and_predict` so every script (and walk-forward) gets them.
@@ -41,7 +46,8 @@ and reproducible outputs in `results/` take precedence over claims in those docs
 - Repository: github.com/Preussens/spy-return-prediction (private), branch `main`.
   Commit, push, or run destructive git operations only with explicit approval from the user.
   Commit author for this repo is set locally to the GitHub no-reply address.
-- `notebooks/` (group coursework) and `.claude/settings.local.json` are git-ignored on purpose.
+- The course notebook (group coursework) and `.claude/settings.local.json` are git-ignored on purpose;
+  `notebooks/SPY_findings.ipynb` is ours and is committable.
 - The GitHub CLI may not be on PATH in older sessions; call it as `"$env:ProgramFiles\GitHub CLI\gh.exe"`.
 
 ## Research principles (non-negotiable)

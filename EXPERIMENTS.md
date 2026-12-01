@@ -110,6 +110,7 @@ daily-return std of 1.346 %; **85.1 %** of train returns exceed it → the loss 
 | E9 | standard | MAE | `--loss mae` |
 
 **Refactor check:** E5 seed 42 LSTM AUC 0.5504 and 100 % "up" = E3's 0.550 / 100 %. ✔
+(Seed-42 rows of `results/E5_minmax_huber-legacy.csv`.)
 
 LSTM regressor, mean (min–max) over 6 seeds:
 

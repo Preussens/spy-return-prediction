@@ -59,7 +59,7 @@ predictions → `scripts/make_figures.py`.
 | 13 Architecture | COMPLETE | flat package + scripts | — |
 | 14 Experiments | COMPLETE | EXPERIMENTS.md E0–E9, WF1–2, BT1, FA1, SH1, AR1–4, FS1, TG1–5 | `results/` |
 | 15 Visualisations | COMPLETE (core) | fig1–fig5 from `results/` | calibration/ROC/rolling-exposure plots optional |
-| 16–17 Docs | COMPLETE | README (formulation, failure modes, feature table, results, limitations), CLAUDE.md, SPEC.md | — |
+| 16–17 Docs | COMPLETE | README (formulation, failure modes, feature table, results, limitations), CLAUDE.md, SPEC.md; `notebooks/SPY_findings.ipynb` (guided walkthrough, every claim checked by a cell; built by `scripts/build_findings_notebook.py`); "superseded" banner on the original course notebook | notebook executes with 0 errors; outputs checked against its text |
 | CI | COMPLETE | `SPY_FORCE_SYNTHETIC=1` in `ci.yml` | `test_force_synthetic_env_var_skips_the_download` |
 
 ## Defects found and fixed (all with regression tests)
